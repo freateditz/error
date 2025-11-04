@@ -1,0 +1,50 @@
+{
+  "name": "backend-chat",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "backend-chat/src",
+  "projectType": "application",
+  "implicitDependencies": ["!aptos", "!nest-modules"],
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nrwl/webpack:webpack",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "target": "node",
+        "compiler": "tsc",
+        "outputPath": "dist/backend-chat",
+        "main": "backend-chat/src/main.ts",
+        "tsConfig": "backend-chat/tsconfig.app.json",
+        "assets": ["backend-chat/src/assets"],
+        "webpackConfig": "backend-chat/webpack.config.js"
+      },
+      "configurations": {
+        "production": {
+          "optimization": true,
+          "extractLicenses": true
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "backend-chat:build",
+        "inspect": false,
+        "watch": true
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "backend-chat:build:development"
+        },
+        "production": {
+          "buildTarget": "backend-chat:build:production"
+        }
+      }
+    }
+  }
+}
